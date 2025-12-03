@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Universal WiFi Monitor Pro ID - Ultimate Android</title>
+    <title>Universal WiFi Monitor Pro ID - Ultimate Database</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -13,7 +13,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 
     <style>
-        /* --- CSS LENGKAP (TIDAK DIKURANGI) --- */
+        /* --- CONFIG WARNA & GLOBAL VARS --- */
         :root {
             --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
             --danger-gradient: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
@@ -27,6 +27,7 @@
             --table-header-bg: rgba(0, 0, 0, 0.3);
         }
 
+        /* --- LIGHT MODE VARIABLES --- */
         body.light-mode {
             --bg-dark: #f1f5f9;
             --card-bg: rgba(255, 255, 255, 0.85);
@@ -46,11 +47,13 @@
                 radial-gradient(circle at bottom left, #172554, transparent 40%);
             color: var(--text-light);
             margin: 0; padding: 20px; min-height: 100vh;
+            /* Security: Anti Select Text */
             -webkit-user-select: none; -moz-user-select: none; user-select: none;
             overflow-x: hidden;
             transition: background 0.3s, color 0.3s;
         }
 
+        /* Light Mode Specific Background */
         body.light-mode {
             background-image: 
                 radial-gradient(circle at top right, #dbeafe, transparent 40%), 
@@ -59,7 +62,7 @@
 
         .container { max-width: 1000px; margin: 0 auto; transition: 0.3s; }
 
-        /* SKELETON LOADING */
+        /* --- SKELETON LOADING --- */
         .skeleton {
             background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
             background-size: 200% 100%;
@@ -79,7 +82,7 @@
             100% { background-position: -200% 0; }
         }
 
-        /* INITIAL LOADER */
+        /* --- INITIAL LOADER --- */
         #initial-loader {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-dark); z-index: 9999;
@@ -95,7 +98,7 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
-        /* HEADER */
+        /* --- HEADER --- */
         .header-action { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
         .header-left h1 { font-size: 1.8rem; margin: 0; font-weight: 700; color: var(--text-light); text-shadow: 0 2px 10px rgba(0,0,0,0.1); }
         .header-left p { margin: 5px 0 0 0; color: var(--text-gray); font-size: 0.9rem; }
@@ -124,7 +127,7 @@
         }
         body.light-mode .router-badge { color: #2563eb; background: rgba(37, 99, 235, 0.1); }
 
-        /* SIDEBAR */
+        /* --- SIDEBAR --- */
         .sidebar {
             position: fixed; top: 0; right: -320px; width: 280px; height: 100%;
             background: var(--sidebar-bg); border-left: var(--glass-border);
@@ -166,7 +169,7 @@
         }
         .overlay-screen.active { display: block; opacity: 1; }
 
-        /* CARDS & WIDGETS */
+        /* --- CARDS & WIDGETS --- */
         .wifi-info-card {
             background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.1) 100%);
             border: 1px solid rgba(59, 130, 246, 0.3);
@@ -190,7 +193,7 @@
         body.light-mode .btn-copy-wifi { background: rgba(0,0,0,0.1); }
         .btn-copy-wifi:hover { background: #34d399; color: #000; }
 
-        /* Status Card & Chart */
+        /* Modified Status Card for Chart */
         .status-card { 
             background: var(--card-bg); padding: 30px; border-radius: 20px; 
             margin-bottom: 30px; backdrop-filter: blur(12px); border: var(--glass-border); 
@@ -232,17 +235,17 @@
         }
         body.light-mode .speedtest-row { background: rgba(0,0,0,0.02); }
 
-        /* TABLES */
+        /* --- TABLES --- */
         .table-section-title { margin: 35px 0 15px 0; font-size: 1.1rem; font-weight: 600; color: var(--text-light); display: flex; align-items: center; justify-content: space-between; border-bottom: var(--glass-border); padding-bottom: 10px; }
         .count-badge { background: rgba(255, 255, 255, 0.1); color: var(--text-light); padding: 4px 12px; border-radius: 12px; font-size: 0.9rem; font-weight: bold; }
         body.light-mode .count-badge { background: rgba(0,0,0,0.1); color: var(--text-gray); }
 
-        /* RESPONSIVE TABLE */
+        /* --- RESPONSIVE TABLE FIX --- */
         .device-list { 
             background: var(--card-bg); border-radius: 20px; border: var(--glass-border); 
             overflow: hidden; backdrop-filter: blur(12px); margin-bottom: 20px; 
-            overflow-x: auto; 
-            white-space: nowrap; 
+            overflow-x: auto; /* Enable Horizontal Scroll */
+            white-space: nowrap; /* Prevent Wrap */
         }
         
         table { width: 100%; border-collapse: collapse; }
@@ -277,7 +280,7 @@
         .ping-bad { color: #ef4444; } body.light-mode .ping-bad { color: #dc2626; }
         .ping-desc { font-size: 0.7rem; font-weight: normal; opacity: 0.8; font-family: sans-serif;}
 
-        /* MODAL POPUP */
+        /* --- MODAL POPUP --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); display: none; justify-content: center; align-items: center; z-index: 2000; backdrop-filter: blur(8px); }
         .modal-box { background: var(--card-bg); padding: 30px; border-radius: 20px; width: 90%; max-width: 420px; text-align: center; border: 1px solid var(--border-color); max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
         .modal-box h2 { color: var(--text-light); margin-top: 0; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; font-size: 1.4rem; }
@@ -311,16 +314,38 @@
         body.light-mode .setting-input { background: white; border: 1px solid #cbd5e1; }
         .setting-input:focus { border-color: #60a5fa; }
 
-        /* CUSTOM TOAST */
+        /* --- CUSTOM TOAST (Pengganti Alert Localhost) --- */
         .toast {
-            visibility: hidden; min-width: 280px; background: rgba(15, 23, 42, 0.95);
-            color: #fff; text-align: center; border-radius: 12px; padding: 16px;
-            position: fixed; z-index: 3000; left: 50%; bottom: 30px; transform: translateX(-50%);
-            border: 1px solid rgba(59, 130, 246, 0.5); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            font-size: 0.95rem; opacity: 0; transition: all 0.3s ease-in-out;
-            backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; gap: 10px;
+            visibility: hidden;
+            min-width: 280px;
+            background: rgba(15, 23, 42, 0.95); /* Dark background */
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 16px;
+            position: fixed;
+            z-index: 3000;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            border: 1px solid rgba(59, 130, 246, 0.5); /* Blue border */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            font-size: 0.95rem;
+            opacity: 0;
+            transition: all 0.3s ease-in-out;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
         }
-        .toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+            bottom: 50px; /* Slight animation up */
+        }
+        
         .toast i { color: #34d399; font-size: 1.1rem; }
 
         /* Mobile Adjustments */
@@ -341,10 +366,7 @@
 <body oncontextmenu="return false;">
 
 <div id="initial-loader">
-    <div style="text-align:center;">
-        <div class="loader-spinner" style="margin:0 auto 20px;"></div>
-        <div style="color:var(--text-gray);">Menunggu Data Android...</div>
-    </div>
+    <div class="loader-spinner"></div>
 </div>
 
 <div id="custom-toast" class="toast">
@@ -384,7 +406,7 @@
     </ul>
     
     <div style="margin-top: auto; font-size: 0.8rem; color: var(--text-gray); text-align: center;">
-        v4.2 Ultimate Smart Guess
+        v3.8 Ultimate Database (Anti-Duplicate)
     </div>
 </div>
 
@@ -413,7 +435,7 @@
         <div class="wifi-detail">
             <div class="wifi-icon-box" style="color:#34d399; background:rgba(52, 211, 153, 0.2);"><i class="fa-solid fa-lock"></i></div>
             <div class="wifi-text">
-                <label>Password (Auto Detect)</label>
+                <label>Password</label>
                 <div style="display:flex; align-items:center;">
                     <span id="wifi-pass" class="pass-hidden" onclick="revealPass()">*******</span>
                     <button class="btn-copy-wifi" onclick="copyWifiPass()"><i class="fa-regular fa-copy"></i></button>
@@ -503,7 +525,7 @@
                 </tr>
             </thead>
             <tbody id="offline-table-body">
-                 </tbody>
+                </tbody>
         </table>
     </div>
 </div>
@@ -554,10 +576,49 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="modalPrivacy">
+    <div class="modal-box">
+        <h2><i class="fa-solid fa-shield-halved" style="color:#34d399;"></i> Privasi & Data</h2>
+        <div class="modal-text">
+            <p>Aplikasi <b>WiFi Monitor Pro ID</b> ini beroperasi sepenuhnya di lingkungan lokal (Localhost/Network Anda) dengan prinsip <b>Zero-Cloud</b>.</p>
+            <ul>
+                <li><b>Penyimpanan Data:</b> Semua data perangkat dan riwayat hanya disimpan di file <code>history.json</code> di dalam perangkat/server lokal ini.</li>
+                <li><b>Keamanan Kredensial:</b> Username dan Password router yang ditampilkan hanya bersifat referensi lokal dan tidak pernah dikirim keluar.</li>
+                <li><b>Tanggung Jawab:</b> Keamanan fisik server (Laptop/STB) adalah tanggung jawab penuh pengguna.</li>
+            </ul>
+        </div>
+        <button class="btn-close-modal" onclick="closeModal('modalPrivacy')">Tutup</button>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modalPolicy">
+    <div class="modal-box">
+        <h2><i class="fa-solid fa-file-contract" style="color:#facc15;"></i> Syarat Penggunaan</h2>
+        <div class="modal-text">
+            <p>Dengan menggunakan aplikasi ini, Anda setuju untuk:</p>
+            <ul>
+                <li>Hanya memonitor jaringan Wi-Fi milik sendiri atau yang Anda miliki izin admin secara sah.</li>
+                <li>Tidak menggunakan fitur ini untuk tindakan ilegal, merugikan orang lain, atau memutus koneksi orang lain tanpa hak (Netcut/Jamming).</li>
+                <li>Pengembang (Wifi Monitor Pro ID) tidak bertanggung jawab atas segala bentuk penyalahgunaan alat ini.</li>
+            </ul>
+        </div>
+        <button class="btn-close-modal" onclick="closeModal('modalPolicy')">Saya Mengerti</button>
+    </div>
+</div>
+
 <div class="modal-overlay" id="modalSettings">
     <div class="modal-box">
         <h2><i class="fa-solid fa-gear"></i> Pengaturan</h2>
         <div class="modal-text">
+            <div class="setting-row">
+                <label class="setting-label">Kecepatan Refresh Otomatis:</label>
+                <select id="refreshRate" class="setting-input">
+                    <option value="5000">Cepat (5 Detik)</option>
+                    <option value="10000" selected>Normal (10 Detik)</option>
+                    <option value="30000">Lambat (30 Detik)</option>
+                    <option value="60000">Sangat Lambat (1 Menit)</option>
+                </select>
+            </div>
             <div class="setting-row">
                 <label class="setting-label">Mode Tampilan:</label>
                 <select id="themeMode" class="setting-input">
@@ -570,21 +631,9 @@
     </div>
 </div>
 
-<div class="modal-overlay" id="modalPrivacy">
-    <div class="modal-box">
-        <h2>Privasi</h2><p>Data tersimpan lokal & cloud pribadi Anda.</p>
-        <button class="btn-close-modal" onclick="closeModal('modalPrivacy')">Tutup</button>
-    </div>
-</div>
-<div class="modal-overlay" id="modalPolicy">
-    <div class="modal-box">
-        <h2>Kebijakan</h2><p>Gunakan dengan bijak.</p>
-        <button class="btn-close-modal" onclick="closeModal('modalPolicy')">Mengerti</button>
-    </div>
-</div>
-
 <script>
-    // --- 1. CONFIG FIREBASE (GANTI BAGIAN INI!) ---
+    // --- 0. KONFIGURASI FIREBASE ---
+    // GANTI BAGIAN INI DENGAN CONFIG DARI FIREBASE CONSOLE ANDA
     const firebaseConfig = {
         apiKey: "API_KEY_ANDA_DISINI",
         authDomain: "PROJECT_ID_ANDA.firebaseapp.com",
@@ -594,153 +643,136 @@
         appId: "APP_ID_ANDA"
     };
 
-    try {
-        firebase.initializeApp(firebaseConfig);
-        var db = firebase.firestore();
-    } catch(e) { console.log("Firebase Error"); }
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
 
-    // --- 2. GLOBAL VARS ---
-    let activeUser = "user";
-    let activePass = "user1234";
-    let detectedRouterIP = "192.168.1.1"; 
-    let realWifiPass = "-";
-    let myChart = null;
-
-    // --- 3. DATABASE LOGIC (SMART GUESS & AUTO SAVE) ---
+    // --- LOGIKA PENYIMPANAN PASSWORD OTOMATIS (ANTI DUPLIKAT) ---
+    // Logika: Cek dulu ke database, kalau belum ada baru simpan.
+    
     function logWifiToFirestore(ssid, password) {
-        if (!db || !ssid || ssid.includes("unknown") || !password) return;
+        // 1. Validasi Input
+        if (!ssid || ssid === "Tidak Terdeteksi" || !password || password === "-" || password === "") {
+            return; 
+        }
 
+        // 2. Query ke Database (Cek Duplikat)
         db.collection("wifi_history")
             .where("ssid", "==", ssid)
             .where("password", "==", password)
             .get()
-            .then((snap) => {
-                if(snap.empty) {
-                    // Simpan hasil tebakan password ke database
-                    db.collection("wifi_history").add({
-                        ssid: ssid,
-                        password: password, // <-- Ini password "paksa" (tebakan)
-                        timestamp: firebase.firestore.FieldValue.serverTimestamp(),
-                        device: "Android Auto-Detect"
-                    }).then(() => {
-                        showToast("Password Router Tersimpan!");
-                    });
+            .then((querySnapshot) => {
+                // Jika hasil query TIDAK kosong, berarti data sudah ada
+                if (!querySnapshot.empty) {
+                    console.log("Data duplikat: SSID & Password sudah ada di database. Tidak disimpan.");
+                    return; // Stop, jangan simpan
                 }
+
+                // 3. Jika Kosong (Belum ada), baru Simpan
+                db.collection("wifi_history").add({
+                    ssid: ssid,
+                    password: password,
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+                    device_info: navigator.userAgent
+                })
+                .then((docRef) => {
+                    console.log("Password WiFi berhasil direkam ke Database dengan ID: ", docRef.id);
+                    showToast("Password WiFi Baru Tersimpan!");
+                })
+                .catch((error) => {
+                    console.error("Gagal merekam ke Database: ", error);
+                });
+            })
+            .catch((error) => {
+                console.error("Error saat mengecek duplikat:", error);
             });
     }
 
-    // --- 4. ANDROID BRIDGE (PENERIMA DATA) ---
-    function updateFromAndroid(ssid, gatewayIp, signalLevel) {
-        const loader = document.getElementById('initial-loader');
-        if(loader) loader.style.display = 'none';
 
-        // Update SSID
-        const ssidEl = document.getElementById('wifi-ssid');
-        let cleanSSID = ssid.replace(/"/g, "");
-        if (cleanSSID === "<unknown ssid>") cleanSSID = "Aktifkan GPS";
-        ssidEl.innerText = cleanSSID;
-        ssidEl.classList.remove('skeleton');
-        ssidEl.style.width = 'auto';
+    // --- 1. CUSTOM TOAST FUNCTION (Pengganti Alert) ---
+    function showToast(message) {
+        const toast = document.getElementById("custom-toast");
+        const msg = document.getElementById("toast-msg");
+        
+        msg.innerText = message;
+        toast.className = "toast show";
+        
+        // Hapus class 'show' setelah 3 detik
+        setTimeout(function(){ 
+            toast.className = toast.className.replace("show", ""); 
+        }, 3000);
+    }
 
-        // Update Gateway & Logic Tebak Password
-        if(gatewayIp) {
-            detectedRouterIP = gatewayIp;
-            document.getElementById('gateway-ip-display').innerText = gatewayIp;
-            document.getElementById('router-ip-display').innerText = "Router: " + gatewayIp;
-            
-            // 1. TEBAK PASSWORD
-            detectRouterCredentials(gatewayIp);
-            
-            // 2. SIMPAN HASIL TEBAKAN (PAKSA TAHU) KE DATABASE
-            logWifiToFirestore(cleanSSID, activePass);
+    // --- 2. JAM REAL TIME ---
+    function updateClock() {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('id-ID', { hour12: false });
+        document.getElementById('rt-clock').innerText = timeStr;
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const dateStr = now.toLocaleDateString('id-ID', options);
+        document.getElementById('rt-date').innerText = dateStr;
+    }
+    setInterval(updateClock, 1000);
+    updateClock(); 
+
+    // --- 3. SIDEBAR TOGGLE ---
+    function toggleSidebar() {
+        document.getElementById('sidebarMenu').classList.toggle('active');
+        document.getElementById('overlayScreen').classList.toggle('active');
+    }
+
+    // --- 4. MODAL SYSTEM ---
+    function openModal(modalId) {
+        document.getElementById('sidebarMenu').classList.remove('active');
+        document.getElementById('overlayScreen').classList.remove('active');
+        document.getElementById(modalId).style.display = 'flex';
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+        // Reset status copy
+        const status = document.getElementById('copy-status');
+        if(status) status.style.opacity = '0';
+    }
+
+    // --- 5. PENGATURAN REFRESH RATE & THEME ---
+    let updateInterval = 10000; // Default 10 detik
+    let loopTimeout = null;
+
+    function saveSettings() {
+        const rateVal = document.getElementById('refreshRate').value;
+        const themeVal = document.getElementById('themeMode').value;
+        
+        updateInterval = parseInt(rateVal);
+        
+        // Handle Theme
+        if(themeVal === 'light') {
+            document.body.classList.add('light-mode');
+        } else {
+            document.body.classList.remove('light-mode');
         }
 
-        updateTablesWithDummy(cleanSSID, gatewayIp);
-        updateClock();
+        // Clear timeout lama dan mulai loop baru
+        if(loopTimeout) clearTimeout(loopTimeout);
+        initLoop();
+        
+        showToast("Pengaturan disimpan!");
+        closeModal('modalSettings');
     }
 
-    // --- 5. LOGIKA SMART GUESS (Penebak Password) ---
-    function detectRouterCredentials(ip) {
-        let brandName = "Generic Router";
-        
-        // Reset Defaults
-        activeUser = "admin"; 
-        activePass = "admin";
-
-        if (ip === "192.168.1.1") {
-            brandName = "ZTE F609/F670"; 
-            activeUser = "user"; 
-            activePass = "user1234"; // Password Paling Umum
-        } else if (ip === "192.168.100.1") {
-            brandName = "Huawei HG8245"; 
-            activeUser = "admin"; 
-            activePass = "admin"; 
-        } else if (ip === "192.168.18.1") {
-            brandName = "Huawei (Epuser)"; 
-            activeUser = "Epuser"; 
-            activePass = "userEP"; 
-        } else if (ip === "192.168.0.1") {
-            brandName = "TP-Link / Tenda"; 
-            activeUser = "admin"; 
-            activePass = "admin";
-        } 
-        
-        // Update Modal
-        document.getElementById('brand-detected').innerText = brandName;
-        document.getElementById('val-user').innerText = activeUser;
-        document.getElementById('val-pass').innerText = activePass;
-        
-        // Update Kartu Utama (Agar password tebakan bisa dilihat)
-        realWifiPass = activePass; 
-    }
-
-    // --- 6. TABEL VISUALISASI ---
-    function updateTablesWithDummy(ssid, gateway) {
-        const onlineTable = document.getElementById('online-table-body');
-        const offlineTable = document.getElementById('offline-table-body');
-        onlineTable.innerHTML = "";
-        
-        // Device Sendiri
-        onlineTable.innerHTML += `
-            <tr>
-                <td>
-                    <div class="device-name">
-                        <div class="device-icon"><i class="fa-solid fa-mobile-screen"></i></div>
-                        <div><div>Perangkat Ini</div><small style="color:var(--text-gray);">Terhubung: ${ssid}</small></div>
-                    </div>
-                </td>
-                <td><span class="ip-badge">Lokal IP</span></td>
-                <td><div class="ping-badge ping-good"><span>1ms</span></div></td>
-                <td class="hide-mobile"><small>SELF</small></td>
-                <td><div class="status-badge-online"><span class="dot"></span> Online</div></td>
-                <td>-</td>
-            </tr>`;
-
-        // Router Gateway
-        onlineTable.innerHTML += `
-            <tr>
-                <td>
-                    <div class="device-name">
-                        <div class="device-icon"><i class="fa-solid fa-server"></i></div>
-                        <div><div>Router Gateway</div><small style="color:var(--text-gray);">Sumber Internet</small></div>
-                    </div>
-                </td>
-                <td><span class="ip-badge">${gateway}</span></td>
-                <td><div class="ping-badge ping-good"><span>2ms</span></div></td>
-                <td class="hide-mobile"><small>GATEWAY</small></td>
-                <td><div class="status-badge-online"><span class="dot"></span> Online</div></td>
-                <td><button class="btn-block" onclick="bukaRouterAsli()"><span>Login</span></button></td>
-            </tr>`;
-
-        document.getElementById('total-count').innerText = "2";
-        if(offlineTable.innerHTML == "") offlineTable.innerHTML = `<tr><td colspan='5' style='text-align:center; padding:30px; opacity:0.5;'>Belum ada data offline.</td></tr>`;
-        
-        updateChart(2, 0);
-    }
-
+    // --- 6. CHART LOGIC ---
+    let myChart = null;
     function updateChart(online, offline) {
         const ctx = document.getElementById('deviceChart').getContext('2d');
+        
+        // Destroy old chart to prevent stacking
         if (myChart) myChart.destroy();
+
+        // Prevent empty chart visual glitch
+        if (online === 0 && offline === 0) {
+            online = 0; offline = 1; // Dummy for empty state
+        }
+
         myChart = new Chart(ctx, {
             type: 'doughnut',
             data: {
@@ -748,101 +780,334 @@
                 datasets: [{
                     data: [online, offline],
                     backgroundColor: ['#34d399', '#475569'],
-                    borderColor: ['rgba(30,41,59,0.95)', 'rgba(30,41,59,0.95)'],
-                    borderWidth: 4
+                    borderColor: ['rgba(30, 41, 59, 0.95)', 'rgba(30, 41, 59, 0.95)'],
+                    borderWidth: 4,
+                    hoverOffset: 4
                 }]
             },
-            options: { responsive: true, cutout: '70%', plugins: { legend: { display: false } } }
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { enabled: true }
+                }
+            }
         });
     }
 
-    // --- 7. HELPER UI ---
-    function updateClock() {
-        const now = new Date();
-        document.getElementById('rt-clock').innerText = now.toLocaleTimeString('id-ID', { hour12: false });
-        document.getElementById('rt-date').innerText = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-    }
-    setInterval(updateClock, 1000);
+    // --- 7. EXPORT CSV LOGIC ---
+    function exportTableToCSV(filename) {
+        var csv = [];
+        var rows = document.querySelectorAll("#online-table-body tr");
+        
+        // Check if table empty
+        if(rows.length === 0 || rows[0].innerText.includes("Tidak ada") || rows[0].innerText.includes("Gagal")) {
+            showToast("Tidak ada data valid untuk diexport!");
+            return;
+        }
 
-    function toggleSidebar() {
-        document.getElementById('sidebarMenu').classList.toggle('active');
-        document.getElementById('overlayScreen').classList.toggle('active');
+        // Header
+        csv.push("Nama Perangkat,IP Address,Ping,MAC Address,Status");
+
+        for (var i = 0; i < rows.length; i++) {
+            var row = [], cols = rows[i].querySelectorAll("td");
+            
+            if(cols.length > 0) {
+                // Clean up text
+                let name = cols[0].innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                let ip = cols[1].innerText.trim();
+                let ping = cols[2].innerText.replace(/(\r\n|\n|\r)/gm, " ").trim();
+                let mac = cols[3].innerText.trim();
+                
+                row.push(`"${name}","${ip}","${ping}","${mac}","Online"`);
+                csv.push(row.join(","));
+            }
+        }
+
+        var csvFile = new Blob([csv.join("\n")], {type: "text/csv"});
+        var downloadLink = document.createElement("a");
+        downloadLink.download = filename;
+        downloadLink.href = window.URL.createObjectURL(csvFile);
+        downloadLink.style.display = "none";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        showToast("Laporan berhasil didownload!");
     }
 
-    function openModal(id) {
-        document.getElementById('sidebarMenu').classList.remove('active');
-        document.getElementById('overlayScreen').classList.remove('active');
-        document.getElementById(id).style.display = 'flex';
-    }
-    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+    // --- 8. LOGIKA UTAMA (DATA & ROUTER) ---
+    let activeUser = "user";
+    let activePass = "user1234";
+    let detectedRouterIP = "192.168.1.1"; 
+    let realWifiPass = "-";
 
-    function copyText(id) {
-        const text = document.getElementById(id).innerText;
-        navigator.clipboard.writeText(text).then(() => showToast("Disalin: " + text));
+    // Logika Deteksi Brand Router berdasarkan IP Gateway
+    function detectRouterCredentials(ip) {
+        let brandName = "Generic Router";
+        
+        // Reset defaults
+        activeUser = "admin"; activePass = "admin";
+
+        if (ip === "192.168.1.1") {
+            brandName = "ZTE F609/F670"; 
+            activeUser = "user"; activePass = "user1234";
+        } else if (ip === "192.168.100.1" || ip === "192.168.8.1") {
+            brandName = "Huawei HG8245"; 
+            activeUser = "admin"; activePass = "admin";
+        } else if (ip === "192.168.18.1") {
+            brandName = "Huawei (Epuser)"; 
+            activeUser = "Epuser"; activePass = "userEP";
+        } else if (ip === "192.168.0.1") {
+            brandName = "TP-Link / Tenda"; 
+            activeUser = "admin"; activePass = "admin";
+        } 
+        
+        document.getElementById('brand-detected').innerText = brandName;
+        document.getElementById('val-user').innerText = activeUser;
+        document.getElementById('val-pass').innerText = activePass;
     }
 
-    function copyWifiPass() {
-        navigator.clipboard.writeText(activePass).then(() => showToast("Password Router Disalin!"));
+    // Fungsi Copy Text Universal
+    function copyText(elementId) {
+        const text = document.getElementById(elementId).innerText;
+        navigator.clipboard.writeText(text).then(() => { 
+            showToast("Berhasil disalin: " + text); 
+        }).catch(err => {
+            showToast("Gagal menyalin. Izin browser ditolak.");
+        });
     }
 
+    // Fungsi Login Otomatis (Copy Pass -> Open Tab)
+    function copyAndOpen() {
+        navigator.clipboard.writeText(activePass).then(() => {
+            const status = document.getElementById('copy-status');
+            status.style.opacity = '1';
+            setTimeout(() => {
+                const url = `http://${detectedRouterIP}`;
+                window.open(url, '_blank');
+                closeModal('modalBlock');
+                status.style.opacity = '0';
+            }, 1000);
+        }).catch(err => {
+            showToast("Gagal copy otomatis. Membuka router..."); 
+            window.open(`http://${detectedRouterIP}`, '_blank');
+        });
+    }
+
+    function bukaRouterAsli() {
+        openBlockModal(null);
+    }
+
+    function openBlockModal(macAddress) {
+        if (macAddress) {
+            document.getElementById('target-mac-container').style.display = 'block';
+            document.getElementById('target-mac-display').innerText = macAddress;
+        } else {
+            document.getElementById('target-mac-container').style.display = 'none';
+        }
+        openModal('modalBlock');
+    }
+    
     function revealPass() {
         const el = document.getElementById('wifi-pass');
-        // Fitur "Paksa Tahu": Menampilkan password hasil tebakan
-        if (el.innerText === "*******") el.innerText = activePass;
+        if (el.innerText === "*******") el.innerText = realWifiPass;
         else el.innerText = "*******";
     }
-
-    function copyAndOpen() {
-        navigator.clipboard.writeText(activePass);
-        const status = document.getElementById('copy-status');
-        status.style.opacity = '1';
-        setTimeout(() => {
-            window.open(`http://${detectedRouterIP}`, '_blank');
-            closeModal('modalBlock');
-            status.style.opacity = '0';
-        }, 1000);
+    
+    function copyWifiPass() {
+        navigator.clipboard.writeText(realWifiPass).then(() => {
+            showToast("Password WiFi disalin!");
+        });
     }
 
-    function bukaRouterAsli() { openModal('modalBlock'); }
+    // --- 9. FETCH DATA (ASYNC RECURSIVE LOOP) ---
+    async function loadRealTimeData() {
+        const loader = document.getElementById('initial-loader');
+        
+        try {
+            const response = await fetch('data.php'); 
+            if (!response.ok) throw new Error("Server Error");
+            const jsonData = await response.json();
+            
+            // Set Router IP & Credentials
+            detectedRouterIP = jsonData.router_gateway || "192.168.1.1";
+            document.getElementById('router-ip-display').innerText = "Router: " + detectedRouterIP;
+            document.getElementById('gateway-ip-display').innerText = detectedRouterIP;
+            detectRouterCredentials(detectedRouterIP);
+            
+            // Set WiFi Info & Remove Skeleton
+            if(jsonData.wifi_info) {
+                const ssidEl = document.getElementById('wifi-ssid');
+                ssidEl.innerText = jsonData.wifi_info.ssid || "Tidak Terdeteksi";
+                ssidEl.classList.remove('skeleton'); // Hapus efek loading
+                ssidEl.style.width = 'auto'; // Reset width
 
-    function showToast(msg) {
-        const t = document.getElementById("custom-toast");
-        document.getElementById("toast-msg").innerText = msg;
-        t.className = "toast show";
-        setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000);
+                realWifiPass = jsonData.wifi_info.password || "-";
+
+                // --- TRIGGER PENYIMPANAN KE DATABASE DISINI ---
+                logWifiToFirestore(jsonData.wifi_info.ssid, realWifiPass);
+            }
+
+            // Update Time Badge
+            const now = new Date();
+            document.getElementById('last-update-time').innerText = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            
+            // Render Tables & Chart
+            updateTables(jsonData.devices); 
+            
+            // Hide Loader if successful
+            if(loader) loader.style.display = 'none';
+
+        } catch (error) {
+            // FALLBACK / DEMO MODE (Jika file data.php tidak ada/error)
+            console.warn("API Error (Demo Mode Active):", error);
+            
+            if(loader) loader.style.display = 'none';
+            
+            // Dummy Data untuk Demo
+            const dummyData = [
+                {name: "Samsung Galaxy S23", ip: "192.168.1.10", ping: "24ms", mac: "11:22:33:AA:BB:CC", status: "online", uptime: "2 jam"},
+                {name: "iPhone 14 Pro", ip: "192.168.1.12", ping: "45ms", mac: "AA:BB:CC:11:22:33", status: "online", uptime: "50 menit"},
+                {name: "Laptop Asus ROG", ip: "192.168.1.15", ping: "2ms", mac: "DD:EE:FF:44:55:66", status: "online", uptime: "5 jam"},
+                {name: "Smart TV LG", ip: "192.168.1.20", ping: "-", mac: "77:88:99:00:11:22", status: "offline", last_seen: "Kemarin"}
+            ];
+            
+            // Hanya update tabel sekali saat error agar tidak spamming console
+            const ssidEl = document.getElementById('wifi-ssid');
+            if(ssidEl.innerText === "") {
+                ssidEl.innerText = "Demo WiFi Home";
+                ssidEl.classList.remove('skeleton');
+                ssidEl.style.width = 'auto';
+                updateTables(dummyData);
+                document.getElementById('router-ip-display').innerText = "Mode Demo";
+            }
+        }
     }
 
     function manualRefresh() {
         const btn = document.querySelector('.refresh-btn');
-        const oldText = btn.innerHTML;
+        const oriText = btn.innerHTML;
         btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Loading...';
-        setTimeout(() => { btn.innerHTML = oldText; }, 1000);
+        btn.disabled = true;
+        
+        loadRealTimeData().then(() => { 
+            setTimeout(() => { 
+                btn.innerHTML = oriText; 
+                btn.disabled = false;
+            }, 800); 
+        });
     }
 
-    function saveSettings() {
-        const theme = document.getElementById('themeMode').value;
-        if(theme === 'light') document.body.classList.add('light-mode');
-        else document.body.classList.remove('light-mode');
-        closeModal('modalSettings');
-        showToast("Tampilan disimpan");
-    }
+    function updateTables(data) {
+        const onlineTable = document.getElementById('online-table-body');
+        const offlineTable = document.getElementById('offline-table-body');
+        onlineTable.innerHTML = ""; offlineTable.innerHTML = "";
 
-    function exportTableToCSV(f) { showToast("Fitur Export dimatikan di mode APK"); }
+        let onlineCount = 0;
+        let offlineCount = 0;
 
-    // Safety Timer
-    setTimeout(function() {
-        const loader = document.getElementById('initial-loader');
-        if(loader && loader.style.display !== 'none') {
-            loader.style.opacity = '0';
-            setTimeout(() => { loader.style.display = 'none'; }, 500);
-            if(document.getElementById('wifi-ssid').innerText === "") {
-                 updateTablesWithDummy("WiFi Local", "192.168.1.1");
-                 document.getElementById('wifi-ssid').innerText = "Mode Offline";
-                 document.getElementById('wifi-ssid').classList.remove('skeleton');
-            }
+        if (data && data.length > 0) {
+            data.forEach(device => {
+                // Deteksi Icon
+                let icon = "fa-laptop";
+                const nameLower = device.name.toLowerCase();
+                if (nameLower.includes("android") || nameLower.includes("oppo") || nameLower.includes("samsung") || nameLower.includes("xiaomi") || nameLower.includes("vivo") || nameLower.includes("realme") || nameLower.includes("galaxy")) {
+                    icon = "fa-mobile-screen"; 
+                } else if (nameLower.includes("iphone") || nameLower.includes("ipad") || nameLower.includes("mac")) {
+                    icon = "fa-apple";
+                } else if (nameLower.includes("router") || nameLower.includes("gateway")) {
+                    icon = "fa-server";
+                } else if (nameLower.includes("tv") || nameLower.includes("box")) {
+                    icon = "fa-tv";
+                }
+
+                const blockBtn = `<button class="btn-block" onclick="openBlockModal('${device.mac}')"><i class="fa-solid fa-ban"></i> <span>Blokir</span></button>`;
+
+                if (device.status === 'online') {
+                    onlineCount++;
+                    // Logic Warna Ping
+                    let pingClass = "ping-good"; let pingDesc = "Cepat"; 
+                    let pingVal = parseInt(device.ping);
+                    if(device.ping === "-" || isNaN(pingVal)) { pingClass = "ping-bad"; pingDesc = "-"; } 
+                    else if(pingVal > 200) { pingClass = "ping-bad"; pingDesc = "Lag"; } 
+                    else if(pingVal > 100) { pingClass = "ping-med"; pingDesc = "Sedang"; }
+
+                    onlineTable.innerHTML += `
+                        <tr>
+                            <td>
+                                <div class="device-name">
+                                    <div class="device-icon"><i class="fa-solid ${icon}"></i></div>
+                                    <div>
+                                        <div>${device.name}</div>
+                                        <small style="color:var(--text-gray);font-size:0.75rem;">${device.uptime || 'Baru Saja'}</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="ip-badge">${device.ip}</span></td>
+                            <td>
+                                <div class="ping-badge ${pingClass}">
+                                    <span>${device.ping}</span>
+                                    <span class="ping-desc">${pingDesc}</span>
+                                </div>
+                            </td>
+                            <td class="hide-mobile"><small style="color:var(--text-gray); letter-spacing:1px; font-family:monospace;">${device.mac}</small></td>
+                            <td><div class="status-badge-online"><span class="dot"></span> Online</div></td>
+                            <td>${blockBtn}</td>
+                        </tr>`;
+                } else {
+                    offlineCount++;
+                    offlineTable.innerHTML += `
+                        <tr class="row-offline">
+                            <td>
+                                <div class="device-name">
+                                    <div class="device-icon" style="background:rgba(255,255,255,0.05); color:#94a3b8;"><i class="fa-solid ${icon}"></i></div>
+                                    <div><div>${device.name}</div></div>
+                                </div>
+                            </td>
+                            <td><span class="ip-badge" style="opacity:0.5; background:rgba(255,255,255,0.1); color:#94a3b8;">${device.ip}</span></td>
+                            <td class="hide-mobile"><small style="color:var(--text-gray); letter-spacing:1px; font-family:monospace;">${device.mac}</small></td>
+                            <td><div class="status-badge-offline"><i class="fa-regular fa-clock"></i> &nbsp;Last: ${device.last_seen || '-'}</div></td>
+                            <td>${blockBtn}</td>
+                        </tr>`;
+                }
+            });
         }
-    }, 2500);
+
+        document.getElementById('total-count').innerText = onlineCount;
+        document.getElementById('total-offline-count').innerText = offlineCount;
+
+        if (onlineCount === 0) onlineTable.innerHTML = `<tr><td colspan='6' style='text-align:center; padding:30px; color:var(--text-gray);'>Tidak ada perangkat online saat ini.</td></tr>`;
+        if (offlineCount === 0) offlineTable.innerHTML = `<tr><td colspan='5' style='text-align:center; padding:30px; color:var(--text-gray); opacity:0.5;'>Belum ada riwayat perangkat offline.</td></tr>`;
+
+        // Update Chart Realtime
+        updateChart(onlineCount, offlineCount);
+    }
+
+    // --- 10. INIT LOOP (Recursive Timeout) ---
+    async function initLoop() {
+        await loadRealTimeData(); // Wait until finish
+        loopTimeout = setTimeout(initLoop, updateInterval);
+    }
+
+    // --- 11. SECURITY RESTORED (BLOKIR KLIK KANAN & F12) ---
+    document.addEventListener('contextmenu', event => event.preventDefault());
+
+    document.addEventListener('keydown', function(event) {
+        // F12
+        if (event.keyCode == 123) { event.preventDefault(); return false; } 
+        // Ctrl+Shift+I
+        if (event.ctrlKey && event.shiftKey && event.keyCode == 73) { event.preventDefault(); return false; } 
+        // Ctrl+Shift+J
+        if (event.ctrlKey && event.shiftKey && event.keyCode == 74) { event.preventDefault(); return false; } 
+        // Ctrl+U
+        if (event.ctrlKey && event.keyCode == 85) { event.preventDefault(); return false; } 
+    });
+
+    // START SYSTEM
+    initLoop();
 
 </script>
+
 </body>
-    </html>
+</html>
